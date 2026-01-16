@@ -1,22 +1,52 @@
 <!DOCTYPE html>
+<!--
+  Project Work universitario – Traccia PW 17
+  File: index.html (Home)
+-->
 <html lang="it">
 <head>
+  <!-- Impostazioni base: codifica e adattamento a schermi mobili -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta description: riassume il contenuto della pagina (anche per indicizzazione) -->
   <meta name="description" content="Mutti – Agricoltura sostenibile e responsabilità sociale nel settore del pomodoro italiano.">
+
+  <!-- Titolo della pagina mostrato nella scheda del browser -->
   <title>Mutti – Agricoltura Sostenibile</title>
+
+  <!-- Favicon: icona del sito nella scheda del browser -->
   <link rel="icon" href="assets/logo.webp">
+
+  <!-- Collegamento al foglio di stile esterno (separazione struttura/presentazione) -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-tomatoes">
 
-  <!-- NAVBAR -->
+  <!--
+    NAVBAR PRINCIPALE
+    - elemento comune a tutte le pagine per coerenza e orientamento
+  -->
+  <!-- Navbar principale -->
   <nav class="navbar" id="top">
     <div class="container">
+      <!--
+        Brand/logo
+        - link alla home
+        - aria-label e alt text migliorano l’accessibilità
+      -->
+      <!-- Logo + link alla home -->
       <a class="brand" href="index.html" aria-label="Vai alla home">
         <img src="assets/logo.webp" alt="Mutti Logo" class="logo">
       </a>
+
+      <!--
+        Menu di navigazione
+        - suddivisione tematica delle pagine
+        - classe "active" evidenzia la pagina corrente
+      -->
+      <!-- Link di navigazione -->
       <ul class="nav-links">
         <li><a class="active" href="index.html">Home</a></li>
         <li><a href="L_azienda.html">L’azienda</a></li>
@@ -27,15 +57,29 @@
     </div>
   </nav>
 
-  <!-- HERO -->
+  <!--
+    HERO
+    - sezione di apertura (prima impressione)
+    - overlay: aumenta contrasto testo/sfondo
+    - CTA: collegamenti rapidi verso pagine chiave del progetto
+  -->
+  <!-- Hero: titolo, testo introduttivo e pulsanti -->
   <header class="hero">
+    <!-- Overlay per aumentare il contrasto del testo -->
     <div class="overlay"></div>
+
+    <!-- Contenuto hero -->
     <div class="hero-content">
+      <!-- Titolo principale della pagina -->
       <h1 class="fade-up">
         PROJECT Work
         <p>Tecnologia web per la sostenibilità d'impresa</p>
       </h1>
+
+      <!-- Sottotitolo/claim -->
       <p class="fade-up delay-1">Dal 1899, la passione italiana per il pomodoro sostenibile</p>
+
+      <!-- Pulsanti principali (call-to-action) -->
       <div class="cta fade-up delay-2">
         <a class="btn" href="sostenibilita.html">Scopri la sostenibilità</a>
         <a class="btn outline" href="L_azienda.html">L’azienda</a>
@@ -43,9 +87,20 @@
     </div>
   </header>
 
-  <!-- MAIN -->
+  <!--
+    MAIN
+    - contenuto principale della pagina
+    - sezioni organizzate per blocchi tematici
+    - alternanza bg-light per migliorare leggibilità e scansione visiva
+  -->
+  <!-- Contenuto principale -->
   <main>
 
+    <!--
+      Sezione: storia
+      - introduce la scelta del caso studio e il contesto aziendale
+    -->
+    <!-- Sezione: storia -->
     <section class="section">
       <h2>La sua storia</h2>
 
@@ -66,6 +121,11 @@
       </p>
     </section>
 
+    <!--
+      Sezione: Bilancio di Sostenibilità
+      - spiega perché il documento è rilevante per la comunicazione ESG
+    -->
+    <!-- Sezione: bilancio di sostenibilità -->
     <section class="section bg-light">
       <h2>Perché formulare un Bilancio di Sostenibilità?</h2>
 
@@ -91,6 +151,11 @@
       </p>
     </section>
 
+    <!--
+      Sezione: pilastri ESG
+      - organizzazione in tre sottosezioni (Ambientale/Sociale/Economico)
+    -->
+    <!-- Sezione: pilastri ESG -->
     <section class="section">
       <h2>I pilastri ESG in Mutti</h2>
 
@@ -119,6 +184,11 @@
       </p>
     </section>
 
+    <!--
+      Sezione: indicatori monitorati
+      - elenco puntato per consultazione rapida e chiarezza
+    -->
+    <!-- Sezione: indicatori monitorati -->
     <section class="section bg-light">
       <h2>Dati e indicatori che l'azienda monitora</h2>
 
@@ -139,6 +209,11 @@
       </ul>
     </section>
 
+    <!--
+      Sezione: progetti e partnership
+      - evidenzia collaborazione con università/ricerca/terzo settore
+    -->
+    <!-- Sezione: progetti e partnership -->
     <section class="section">
       <h2>Progetti e partnership</h2>
 
@@ -155,25 +230,70 @@
       </p>
     </section>
 
+    <!--
+      Sezione: call-to-action per Bilancio 2024
+      - requisito della traccia PW 17: accesso al report tramite download e visualizzazione
+      - file ospitato su Google Drive universitario con condivisione pubblica
+      - link ufficiale Mutti come alternativa di riferimento
+    -->
     <section class="section cta-download">
       <h2>Bilancio di Sostenibilità 2024</h2>
-      <p>Scarica il documento completo per consultare dati, progetti e risultati lungo l’intera catena del valore.</p>
-      <p>
-        <a class="btn pulse" href="assets/bilancio-di-sostenibilita-mutti-2024.pdf" download>
-          📄 Scarica il Bilancio 2024
+      
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin: 1.5rem 0;">
+        <!-- Pulsante Scarica PDF: download forzato tramite link Google Drive -->
+        <a class="btn pulse" 
+           href="https://drive.google.com/uc?export=download&id=1wi7DIQ13_7aHhDQcOU7EBbvrTI-fMROS" 
+           download="Bilancio-di-Sostenibilita-Mutti-2024.pdf" 
+           target="_blank" 
+           aria-label="Scarica il Bilancio di Sostenibilità Mutti 2024">
+          Scarica PDF
         </a>
+        
+        <!-- Pulsante Visualizza online: apertura anteprima browser -->
+        <a class="btn pulse" 
+           href="https://drive.google.com/file/d/1wi7DIQ13_7aHhDQcOU7EBbvrTI-fMROS/view" 
+           target="_blank" 
+           aria-label="Visualizza online il Bilancio di Sostenibilità Mutti 2024">
+          Visualizza online
+        </a>
+      </div>
+
+      <!-- Link alternativo al PDF ufficiale sul sito Mutti -->
+      <p style="font-size: 0.9rem; text-align: center; color: #666; margin-top: 1rem;">
+        <small>In alternativa: 
+          <a href="https://mutti-parma.com/app/uploads/sites/7/2025/07/bilancio-di-sostenibilita-mutti-2024.pdf" target="_blank">
+            mutti-parma.com
+          </a>
+        </small>
       </p>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <p>Sito dimostrativo a fini didattici – Project Work universitario</p>
-    </div>
-    <a class="back-to-top" href="#top" aria-label="Torna all'inizio">↑</a>
-  </footer>
+  <!--
+    FOOTER
+    - dichiarazione uso didattico
+    - note su marchi/loghi e fonte immagini
+  -->
+  <!-- Footer -->
+ <footer>
+  <div class="container">
+    <p>
+      Sito dimostrativo a fini didattici – Project Work universitario.
+    </p>
+
+    <p>
+      Caso studio: Mutti S.p.A.  
+      I marchi, i loghi e i contenuti citati appartengono ai rispettivi proprietari
+      e sono utilizzati esclusivamente a scopo accademico e dimostrativo.
+    </p>
+
+    <p>
+      Immagini: foto di pomodori di Tom Hermans – Unsplash.
+    </p>
+  </div>
+
+</footer>
 
 </body>
 </html>

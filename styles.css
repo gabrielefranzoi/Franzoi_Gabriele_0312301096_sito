@@ -1,18 +1,41 @@
-/* Mutti S.p.A. – Elaborato didattico */
+/* 
+  Project Work universitario – Traccia PW 17
+  File: styles.css
+
+  Obiettivo del foglio di stile:
+  - definire un’identità visiva coerente con il caso studio (palette Mutti)
+  - applicare un design “glassmorphism” (trasparenze + blur) per sezioni e card
+  - gestire layout responsive (desktop/tablet/mobile) con Grid/Flex e media query
+  - introdurre micro-interazioni (hover-lift) e animazioni leggere (fade-up)
+
+  Nota: il sito è dimostrativo a fini didattici; i commenti descrivono scelte e struttura.
+*/
+
 :root {
-  --mutti-red: #d9251d;
-  --mutti-gold: #e6b800;
-  --text: #2b2b2b;
-  --bg: #ffffff;
-  --bg-light: #f7f7f7;
-  --shadow: 0 8px 20px rgba(0,0,0,.12);
+  /* Variabili CSS: centralizzano colori e ombre per coerenza e manutenzione */
+  --mutti-red: #d9251d;          /* Colore principale (richiamo brand) */
+  --mutti-gold: #e6b800;         /* Colore di accento (non indispensabile, ma disponibile) */
+  --text: #2b2b2b;               /* Colore testo principale */
+  --bg: #ffffff;                 /* Sfondo base */
+  --bg-light: #f7f7f7;           /* Sfondo “soft” per alternanza sezioni */
+  --shadow: 0 8px 20px rgba(0,0,0,.12); /* Ombra standard riutilizzabile */
 }
 
+/* Setup globale: normalizzazione box model e comportamento di base del documento */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; height: 100%; }
-body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; min-height: 100%; display: flex; flex-direction: column; }
+body {
+  margin: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  min-height: 100%;
+  display: flex;                 /* Layout a colonna per mantenere il footer in basso */
+  flex-direction: column;
+}
 
-/* Navbar – SFONDO BIANCO */
+/* NAVBAR – prima definizione (barra fissa in alto) */
 .navbar {
   position: fixed;
   top: 0;
@@ -23,6 +46,8 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   box-shadow: 0 4px 16px rgba(0,0,0,.12);
   z-index: 1000;
 }
+
+/* Contenitore navbar: allineamento logo/menu con flex e larghezza massima */
 .navbar .container {
   max-width: 1100px;
   margin: 0 auto;
@@ -31,6 +56,8 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   align-items: center;
   padding: .6rem 1rem;
 }
+
+/* Brand: stile tipografico e micro-interazione in hover */
 .brand {
   color: #000;
   text-decoration: none;
@@ -40,6 +67,8 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   transition: transform .2s ease;
 }
 .brand:hover { transform: translateY(-2px); }
+
+/* Navigazione: lista orizzontale con gap e sottolineatura animata */
 .nav-links {
   list-style: none;
   display: flex;
@@ -63,7 +92,7 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   border: 1px solid rgba(0,0,0,.12);
 }
 
-/* Hero */
+/* HERO: immagine di sfondo + overlay per contrasto e leggibilità del testo */
 .hero {
   position: relative;
   background: url('assets/pomodori.jpg') center/cover no-repeat;
@@ -72,10 +101,14 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   place-items: center;
   text-align: center;
   color: #fff;
-  margin-top: 60px;
+  margin-top: 60px;              /* Compensa l’altezza della navbar fissa */
 }
+
+/* Overlay: filtro rosso semi-trasparente sopra l’immagine */
 .hero .overlay { position: absolute; inset: 0; background: rgba(217, 37, 29, 0.55); }
 .hero-content { position: relative; z-index: 1; max-width: 900px; padding: 1rem; }
+
+/* Tipografia hero: gerarchia visiva (h1 forte + p descrittivo) */
 .hero h1 {
   margin: 0 0 .5rem 0;
   font-size: 3.1rem;
@@ -84,7 +117,7 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
 }
 .hero p { font-size: 1.15rem; }
 
-/* Animazioni */
+/* Animazioni leggere: entrata “fade-up” con eventuale ritardo */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
@@ -93,7 +126,7 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
 .delay-1 { animation-delay: .15s; }
 .delay-2 { animation-delay: .3s; }
 
-/* Sezioni vetro */
+/* SEZIONI: card grandi con effetto vetro (blur + trasparenza + bordo soft) */
 .section {
   max-width: 1100px;
   margin: 3rem auto;
@@ -104,6 +137,8 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   border: 1px solid rgba(255,255,255,0.6);
   box-shadow: 0 12px 32px rgba(0,0,0,0.18);
 }
+
+/* Titoli di sezione: colore brand e dimensione leggibile */
 .section h2 {
   color: var(--mutti-red);
   font-size: 1.9rem;
@@ -111,19 +146,21 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
 }
 .section p { margin: .6rem 0; }
 
+/* Variante sezione: maggiore opacità per alternanza e ritmo visivo */
 .section.bg-light {
   background: rgba(255,255,255,0.82);
   border-radius: 44px;
 }
-
 .bg-light { background: transparent; }
 
-/* Grid e card */
+/* GRID: layout responsivo automatico per card (ESG / prodotti) */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 1.25rem;
 }
+
+/* CARD: componenti informativi con blur, bordi morbidi e hover */
 .card {
   background: rgba(255,255,255,0.45);
   backdrop-filter: blur(16px);
@@ -137,12 +174,14 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   transform: translateY(-6px);
   box-shadow: 0 14px 36px rgba(0,0,0,0.18);
 }
+
+/* Hover-lift: classe riutilizzabile per enfatizzare la “pressabilità” */
 .hover-lift:hover {
   transform: translateY(-6px);
   box-shadow: 0 14px 32px rgba(0,0,0,.18);
 }
 
-/* Pulsanti */
+/* BOTTONI: stile coerente con effetto vetro + hover per feedback visivo */
 .btn {
   display: inline-block;
   background: rgba(255,255,255,0.25);
@@ -164,6 +203,8 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0,0,0,0.15);
 }
+
+/* Variante outline: usata nella hero su sfondo scuro */
 .btn.outline {
   background: transparent;
   color: #fff;
@@ -176,7 +217,7 @@ body { margin: 0; font-family: "Roboto", Arial, sans-serif; color: var(--text); 
   transform: translateY(-3px);
 }
 
-/* Footer + back-to-top */
+/* FOOTER: area informativa + stile “glass” più leggero */
 footer {
   background: rgba(255,255,255,0.35);
   color: #000;
@@ -188,28 +229,17 @@ footer {
 }
 footer .container { max-width: 1100px; margin: 0 auto; }
 
-.back-to-top {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  background: var(--mutti-red);
-  color: #fff;
-  text-decoration: none;
-  border-radius: 50%;
-  box-shadow: 0 10px 24px rgba(0,0,0,.25);
-  opacity: .9;
-  transition: transform .2s ease, opacity .2s ease;
-}
-.back-to-top:hover { transform: translateY(-3px); opacity: 1; }
-
-/* Responsive */
+/* RESPONSIVE: adattamenti sotto 720px */
 @media (max-width: 720px) {
-  .hero h1 { font-size: 2.2rem; }
-  .nav-links { display: none; }
+  .hero h1 { 
+    font-size: 2.2rem; 
+  }
+
+  /* Menu di navigazione nascosto su dispositivi mobili */
+  .nav-links { 
+    display: none; 
+  }
+
   .navbar {
     top: 12px;
     width: 95%;
@@ -218,11 +248,14 @@ footer .container { max-width: 1100px; margin: 0 auto; }
   }
 }
 
+
+
+/* Ulteriore adattamento su schermi molto piccoli */
 @media (max-width: 500px) {
   .logo { height: 32px; }
 }
 
-/* Overlay globale */
+/* Sfondo globale: overlay chiaro e blur applicato al body con classe bg-tomatoes */
 .bg-tomatoes::before {
   content: "";
   position: fixed;
@@ -232,7 +265,7 @@ footer .container { max-width: 1100px; margin: 0 auto; }
   z-index: -1;
 }
 
-/* Navbar isola v12 */
+/* NAVBAR – definizione finale “floating island” centrata (override della prima) */
 .navbar {
   position: fixed;
   top: 20px;
@@ -249,6 +282,7 @@ footer .container { max-width: 1100px; margin: 0 auto; }
   z-index: 2000;
 }
 
+/* Container navbar “isola”: centratura e spaziatura tra logo e link */
 .navbar .container {
   display: flex;
   align-items: center;
@@ -259,7 +293,7 @@ footer .container { max-width: 1100px; margin: 0 auto; }
   margin: 0;
 }
 
-/* Brand e logo */
+/* Logo: altezza uniforme e micro-animazione hover */
 .brand {
   display: flex;
   align-items: center;
@@ -273,7 +307,7 @@ footer .container { max-width: 1100px; margin: 0 auto; }
 }
 .logo:hover { transform: scale(1.04); }
 
-/* Link menu */
+/* Link menu: override colore e stile per la navbar isola */
 .nav-links a {
   color: #000 !important;
   font-weight: 600;
@@ -283,7 +317,17 @@ footer .container { max-width: 1100px; margin: 0 auto; }
   border: 1px solid rgba(0,0,0,.12);
 }
 
-/* Pagine interne */
+/* Gestione titoli: h1 presente per semantica ma nascosto nelle pagine interne */
 .page-header { display: none; }
+
+/* Layout pagina: main espande e spinge footer verso il basso */
 main { flex: 1; }
+
+/* Compensazione spazio: evita sovrapposizione tra navbar “isola” e prime sezioni */
 body.bg-tomatoes .section { margin-top: 140px; }
+
+
+/* FIX: overlay di sfondo non deve intercettare click/touch */
+.bg-tomatoes::before {
+  pointer-events: none;
+}

@@ -1,22 +1,48 @@
 <!DOCTYPE html>
+<!--
+  Project Work universitario – Traccia PW 17
+  File: L_azienda.html
+
+  Scopo della pagina:
+  - presentare l’azienda caso studio (Mutti S.p.A.) in relazione al settore primario
+  - sintetizzare e rielaborare aspetti rilevanti del Bilancio di Sostenibilità 2024
+  - mantenere coerenza di navigazione e stile con il resto del sito (architettura multi-pagina)
+
+-->
 <html lang="it">
 <head>
+  <!-- Metadati essenziali: codifica, responsive design e descrizione pagina -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta description dedicata: inquadra il contenuto della pagina (azienda + sostenibilità) -->
   <meta name="description" content="Analisi dell’azienda Mutti e del suo approccio sostenibile nel settore primario.">
+
+  <!-- Titolo pagina (scheda browser) -->
   <title>Mutti – L’azienda</title>
+
+  <!-- Favicon: coerenza visiva su tutte le pagine -->
   <link rel="icon" href="assets/logo.webp">
+
+  <!-- CSS condiviso: separazione tra contenuto (HTML) e presentazione (CSS) -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-tomatoes">
 
-  <!-- NAVBAR -->
+  <!--
+    NAVBAR PRINCIPALE (condivisa)
+    - mantiene la stessa struttura su tutte le pagine per coerenza e orientamento
+    - classe "active" evidenzia la pagina corrente
+  -->
   <nav class="navbar" id="top">
     <div class="container">
+      <!-- Brand/logo: link alla home + aria-label per accessibilità -->
       <a class="brand" href="index.html" aria-label="Vai alla home">
         <img src="assets/logo.webp" alt="Mutti Logo" class="logo">
       </a>
+
+      <!-- Menu di navigazione tematico (pagina corrente evidenziata con .active) -->
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a class="active" href="L_azienda.html">L’azienda</a></li>
@@ -27,13 +53,27 @@
     </div>
   </nav>
 
-  <!-- CONTENUTO -->
+  <!--
+    MAIN: contenuto principale della pagina
+    - organizzato in una sezione informativa unica per una lettura lineare
+    - obiettivo: presentare l’azienda collegando filiera, sostenibilità e tecnologie
+  -->
   <main>
     <section class="section">
 
-      <!-- Titolo semantico (nascosto via CSS) -->
+      <!--
+        Intestazione pagina:
+        - h1 presente per semantica e accessibilità (gerarchia dei titoli)
+        - utile anche per indicizzazione e struttura logica del documento
+      -->
       <h1 class="page-header">L’azienda</h1>
 
+      <!--
+        Blocco testuale 1:
+        - introduzione al caso studio e motivazione del PW
+        - focus su: rapporto con agricoltori, filiera e gestione responsabile delle risorse (acqua)
+        - rielaborazione in forma divulgativa dei contenuti del report
+      -->
       <p>
         Con il mio Project Work traccia 17 ho l'obiettivo di andare a analizzare l'azienda italiana
         Mutti, mettendone in luce il suo approccio sostenibile rispetto alla produzione nel settore
@@ -59,6 +99,11 @@
         circonda.
       </p>
 
+      <!--
+        Blocco testuale 2:
+        - focus su biodiversità e tecnologie (es. sensori IoT)
+        - collegamento con il percorso di studi: ruolo dell’informatica nella sostenibilità
+      -->
       <p>
         Un altro aspetto su cui mi sono soffermato, leggendo il Report sulla Sostenibilità, riguarda
         il lavoro intrapreso dall'azienda Mutti rispetto alla biodiversità. L'azienda, infatti, ha
@@ -80,13 +125,29 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!--
+    FOOTER (condiviso)
+    - dichiarazione uso didattico del sito
+    - note su marchi/loghi e attribuzione immagine
+  -->
   <footer>
-    <div class="container">
-      <p>Sito dimostrativo a fini didattici – Project Work universitario</p>
-    </div>
-    <a class="back-to-top" href="#top" aria-label="Torna all'inizio">↑</a>
-  </footer>
+  <div class="container">
+    <p>
+      Sito dimostrativo a fini didattici – Project Work universitario.
+    </p>
+
+    <p>
+      Caso studio: Mutti S.p.A.  
+      I marchi, i loghi e i contenuti citati appartengono ai rispettivi proprietari
+      e sono utilizzati esclusivamente a scopo accademico e dimostrativo.
+    </p>
+
+    <p>
+      Immagini: foto di pomodori di Tom Hermans – Unsplash.
+    </p>
+  </div>
+
+</footer>
 
 </body>
 </html>

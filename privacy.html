@@ -1,21 +1,47 @@
 <!DOCTYPE html>
+<!--
+Project Work universitario – Traccia PW 17
+File: privacy.html
+
+Scopo della pagina:
+- fornire un’informativa chiara e sintetica sulla privacy
+- dichiarare l’assenza di raccolta dati in un contesto didattico
+- completare la struttura del sito secondo buone pratiche web
+-->
 <html lang="it">
 <head>
+  <!-- Metadati essenziali: codifica, responsive design e descrizione pagina -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta description dedicata alla pagina privacy -->
   <meta name="description" content="Privacy del sito dimostrativo Mutti – Project Work a fini didattici.">
+
+  <!-- Titolo della pagina -->
   <title>Mutti – Privacy</title>
+
+  <!-- Favicon condiviso con il resto del sito -->
   <link rel="icon" href="assets/logo.webp">
+
+  <!-- Foglio di stile comune a tutte le pagine -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-tomatoes">
 
+  <!--
+    NAVBAR PRINCIPALE (condivisa)
+    - mantiene coerenza di navigazione tra le pagine
+    - evidenzia la pagina corrente tramite la classe .active
+  -->
   <nav class="navbar" id="top">
     <div class="container">
+      <!-- Logo/brand con link alla home e supporto all’accessibilità -->
       <a class="brand" href="index.html" aria-label="Vai alla home">
         <img src="assets/logo.webp" alt="Mutti Logo" class="logo">
       </a>
+
+      <!-- Menu di navigazione principale -->
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="L_azienda.html">L’azienda</a></li>
@@ -26,8 +52,18 @@
     </div>
   </nav>
 
+  <!--
+    MAIN
+    - contenuto principale della pagina
+  -->
   <main>
     <section class="section">
+
+      <!--
+        Informativa privacy:
+        - chiarisce il carattere didattico del sito
+        - specifica l’assenza di raccolta e trattamento di dati personali
+      -->
       <p>
         Questo sito web è stato realizzato esclusivamente come Project Work a fini didattici
         nell’ambito del corso di laurea in Informatica per le Aziende Digitali.
@@ -48,15 +84,34 @@
         Il sito ha finalità esclusivamente illustrative e non rappresenta un servizio commerciale
         né un sito ufficiale dell’azienda citata.
       </p>
+
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>Sito dimostrativo a fini didattici – Project Work universitario</p>
-    </div>
-    <a class="back-to-top" href="#top" aria-label="Torna all'inizio">↑</a>
-  </footer>
+  <!--
+    FOOTER (condiviso)
+    - dichiarazione uso didattico
+    - riferimenti al caso studio
+
+  -->
+ <footer>
+  <div class="container">
+    <p>
+      Sito dimostrativo a fini didattici – Project Work universitario.
+    </p>
+
+    <p>
+      Caso studio: Mutti S.p.A.  
+      I marchi, i loghi e i contenuti citati appartengono ai rispettivi proprietari
+      e sono utilizzati esclusivamente a scopo accademico e dimostrativo.
+    </p>
+
+    <p>
+      Immagini: foto di pomodori di Tom Hermans – Unsplash.
+    </p>
+  </div>
+
+</footer>
 
 </body>
 </html>

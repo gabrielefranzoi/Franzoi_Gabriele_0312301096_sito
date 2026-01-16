@@ -1,22 +1,46 @@
 <!DOCTYPE html>
+<!--
+Project Work universitario – Traccia PW 17
+File: prodotti.html
+
+Scopo della pagina:
+- presentare una selezione di prodotti Mutti in forma divulgativa
+- mantenere coerenza grafica e di navigazione con l’architettura multi-pagina del sito
+-->
 <html lang="it">
 <head>
+  <!-- Metadati essenziali: codifica, responsive design e descrizione pagina -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Meta description dedicata: inquadra il contenuto della pagina prodotti -->
   <meta name="description" content="Scopri i prodotti Mutti: passata, polpa e concentrato 100% pomodoro italiano.">
+
+  <!-- Titolo pagina (scheda browser) -->
   <title>Mutti – Prodotti</title>
+
+  <!-- Favicon condiviso con il resto del sito -->
   <link rel="icon" href="assets/logo.webp">
+
+  <!-- CSS comune: definisce layout, colori, componenti (card), griglie e interazioni -->
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="bg-tomatoes">
 
-  <!-- NAVBAR -->
+  <!--
+    NAVBAR PRINCIPALE (condivisa)
+    - struttura identica tra le pagine per coerenza e orientamento
+    - classe .active per evidenziare la pagina corrente
+  -->
   <nav class="navbar" id="top">
     <div class="container">
+      <!-- Logo/brand con link alla home e supporto all’accessibilità -->
       <a class="brand" href="index.html" aria-label="Vai alla home">
         <img src="assets/logo.webp" alt="Mutti Logo" class="logo">
       </a>
+
+      <!-- Menu di navigazione principale -->
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="L_azienda.html">L’azienda</a></li>
@@ -27,19 +51,34 @@
     </div>
   </nav>
 
-  <!-- MAIN -->
+  <!--
+    MAIN
+    - contenuto principale della pagina
+    - organizzato in: intestazione + griglia di card prodotto
+  -->
   <main>
 
+    <!--
+      Sezione introduttiva:
+      - intestazione della pagina prodotti
+      - separa visivamente titolo e contenuto a card
+    -->
     <section class="section">
       <h2>Descrizioni Prodotti</h2>
     </section>
 
+    <!--
+      Sezione griglia:
+      - layout responsivo basato su CSS Grid (definito in styles.css)
+      - ogni prodotto è presentato come "card" per lettura rapida
+    -->
     <section class="section grid">
 
+      <!-- Card 1: Passata di pomodoro -->
       <article class="card hover-lift">
         <h3>Passata di pomodoro</h3>
         <p>
-          Mentre studiavo Mutti per il Project Work PW, ho scoperto che la loro passata è composta da
+          Mentre studiavo Mutti per il Project Work, ho scoperto che la loro passata è composta da
           pomodori selezionati e lavorati a basse temperature. L’idea che ha portato l'azienda a
           scegliere queste modalità di lavorazione è la seguente: una bassa temperatura e una
           lavorazione molto rapida garantisce che il prodotto preservi il suo gusto naturale e i
@@ -47,6 +86,7 @@
         </p>
       </article>
 
+      <!-- Card 2: Polpa -->
       <article class="card hover-lift">
         <h3>Polpa</h3>
         <p>
@@ -58,6 +98,7 @@
         </p>
       </article>
 
+      <!-- Card 3: Concentrato -->
       <article class="card hover-lift">
         <h3>Concentrato</h3>
         <p>
@@ -71,13 +112,29 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!--
+    FOOTER (condiviso)
+    - dichiarazione uso didattico del sito
+    - note su marchi/loghi e attribuzione immagine
+  -->
   <footer>
-    <div class="container">
-      <p>Sito dimostrativo a fini didattici – Project Work universitario</p>
-    </div>
-    <a class="back-to-top" href="#top" aria-label="Torna all'inizio">↑</a>
-  </footer>
+  <div class="container">
+    <p>
+      Sito dimostrativo a fini didattici – Project Work universitario.
+    </p>
+
+    <p>
+      Caso studio: Mutti S.p.A.  
+      I marchi, i loghi e i contenuti citati appartengono ai rispettivi proprietari
+      e sono utilizzati esclusivamente a scopo accademico e dimostrativo.
+    </p>
+
+    <p>
+      Immagini: foto di pomodori di Tom Hermans – Unsplash.
+    </p>
+  </div>
+  
+</footer>
 
 </body>
 </html>
